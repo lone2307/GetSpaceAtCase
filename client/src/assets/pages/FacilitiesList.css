@@ -1,0 +1,311 @@
+/*
+  FacilitiesList.css
+  styles for the facilities grid page
+  shows all facilities in a card layout
+*/
+
+/* main container*/
+.facilities-list-page {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* page header */
+.page-header {
+  margin-bottom: var(--spacing-xl);
+}
+
+.page-header h1 {
+  font-size: 2rem;
+  margin: 0 0 var(--spacing-sm) 0;
+}
+
+.page-header p {
+  font-size: 1rem;
+  color: var(--gray-500);
+  margin: 0;
+}
+
+/* filters bar */
+/* container for search and filter buttons */
+.filters-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+  align-items: center;
+  margin-bottom: var(--spacing-md);
+  padding: var(--spacing-md);
+  background-color: var(--white);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--gray-200);
+}
+
+/* search input */
+.search-wrapper {
+  position: relative;
+  flex: 1;
+  min-width: 250px;
+}
+
+.search-wrapper .search-icon {
+  position: absolute;
+  left: var(--spacing-sm);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gray-400);
+  pointer-events: none;
+}
+
+.search-wrapper .search-input {
+  width: 100%;
+  padding: var(--spacing-sm) var(--spacing-sm) var(--spacing-sm) 40px;
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius-md);
+  font-size: 0.9375rem;
+  transition: all var(--transition-fast);
+  font-family: var(--font-sans);
+}
+
+.search-wrapper .search-input:focus {
+  outline: none;
+  border-color: var(--primary-blue);
+  box-shadow: 0 0 0 3px rgba(10, 48, 78, 0.1);
+}
+
+.search-wrapper .search-clear {
+  position: absolute;
+  right: var(--spacing-sm);
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--gray-400);
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+}
+
+.search-wrapper .search-clear:hover {
+  color: var(--gray-600);
+  background-color: var(--gray-100);
+}
+
+/* category filter buttons */
+.category-filter {
+  display: flex;
+  gap: var(--spacing-xs);
+}
+
+/* individual filter button */
+.filter-btn {
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 1px solid var(--gray-300);
+  background-color: var(--white);
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--gray-600);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-family: var(--font-sans);
+}
+
+.filter-btn:hover {
+  border-color: var(--gray-400);
+  background-color: var(--gray-50);
+}
+
+/* active/selected filter button */
+.filter-btn-active {
+  background-color: var(--primary-blue);
+  border-color: var(--primary-blue);
+  color: var(--white);
+}
+
+.filter-btn-active:hover {
+  background-color: var(--primary-blue-light);
+  border-color: var(--primary-blue-light);
+}
+
+/* results count */
+.results-info {
+  margin-bottom: var(--spacing-md);
+  font-size: 0.875rem;
+  color: var(--gray-500);
+}
+
+/* facilities grid */
+/* uses grid to make responsive card layout */
+.facilities-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.facility-grid-card {
+  cursor: pointer;
+  overflow: hidden;
+}
+
+/* card image placeholder */
+/* gradient background since we don't have real images yet */
+.card-image-placeholder {
+  height: 140px;
+  background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-blue-light) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.category-icon {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* card content */
+.card-content {
+  padding: var(--spacing-md);
+}
+
+.card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-xs);
+}
+
+.card-header h3 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.card-description {
+  font-size: 0.875rem;
+  color: var(--gray-500);
+  margin: 0 0 var(--spacing-md) 0;
+  line-height: 1.5;
+}
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-md);
+}
+
+.capacity-info {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8125rem;
+  color: var(--gray-500);
+}
+
+.card-footer {
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--gray-100);
+}
+
+.hours-preview {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  font-size: 0.8125rem;
+  color: var(--gray-500);
+}
+
+/* badges */
+/* status and category badges on cards */
+.list-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+
+.list-badge.badge-blue {
+  background-color: var(--info-light);
+  color: #1d4ed8;
+}
+
+.list-badge.badge-orange {
+  background-color: var(--warning-light);
+  color: #b45309;
+}
+
+.list-badge.badge-green {
+  background-color: var(--success-light);
+  color: #047857;
+}
+
+.list-badge.badge-success {
+  background-color: var(--success-light);
+  color: #047857;
+}
+
+.list-badge.badge-danger {
+  background-color: var(--danger-light);
+  color: #b91c1c;
+}
+
+/* empty state */
+/* shown when no facilities found */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-2xl);
+  text-align: center;
+  background-color: var(--white);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--gray-200);
+}
+
+.empty-state svg {
+  color: var(--gray-300);
+  margin-bottom: var(--spacing-md);
+}
+
+.empty-state h3 {
+  font-size: 1.25rem;
+  color: var(--gray-700);
+  margin: 0 0 var(--spacing-xs) 0;
+}
+
+.empty-state p {
+  color: var(--gray-500);
+  margin: 0 0 var(--spacing-lg) 0;
+}
+
+/* mobile styles */
+@media (max-width: 768px) {
+  /* stack filters vertically on mobile */
+  .filters-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .search-wrapper {
+    min-width: 100%;
+  }
+  
+  /* wrap filter buttons */
+  .category-filter {
+    flex-wrap: wrap;
+  }
+  
+  /* single column on mobile */
+  .facilities-grid {
+    grid-template-columns: 1fr;
+  }
+}

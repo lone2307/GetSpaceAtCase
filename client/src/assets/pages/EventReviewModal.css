@@ -1,0 +1,158 @@
+/*
+  EventReviewModal.css
+  styles for the event review popup in admin dashboard
+*/
+
+.review-modal-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+/* header: title + badge on the same row */
+.review-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+}
+
+.review-event-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--gray-900);
+  margin: 0;
+}
+
+/* status badge */
+.review-status-badge {
+  display: inline-flex;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+}
+
+.review-status-pending {
+  background-color: var(--warning-light);
+  color: #92400e;
+}
+
+.review-status-approved {
+  background-color: var(--success-light);
+  color: #065f46;
+}
+
+.review-status-cancelled {
+  background-color: var(--danger-light);
+  color: #991b1b;
+}
+
+/* detail rows — flat, no extra card wrapper */
+.review-detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-sm) 0;
+  border-bottom: 1px solid var(--gray-100);
+}
+
+.review-detail-row:last-of-type {
+  border-bottom: none;
+}
+
+.review-detail-description {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-xs);
+}
+
+.review-detail-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--gray-500);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+}
+
+.review-detail-value {
+  font-size: 0.875rem;
+  color: var(--gray-800);
+  font-weight: 500;
+  text-align: right;
+}
+
+.review-detail-description .review-detail-value {
+  text-align: left;
+  font-weight: 400;
+  color: var(--gray-600);
+  line-height: 1.5;
+}
+
+/* cancel reason display (for already-cancelled events) */
+.review-cancel-reason-display {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-md);
+  background-color: var(--danger-light, #fef2f2);
+  border-radius: var(--radius-md);
+  border: 1px solid #fecaca;
+}
+
+.review-cancel-reason-text {
+  margin: 0;
+  font-size: 0.875rem;
+  color: #991b1b;
+  line-height: 1.5;
+}
+
+/* cancel form (textarea to enter reason) */
+.review-cancel-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.review-cancel-form-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--gray-700);
+}
+
+.review-cancel-textarea {
+  width: 100%;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  font-family: inherit;
+  color: var(--gray-800);
+  resize: vertical;
+  min-height: 72px;
+  transition: border-color var(--transition-fast);
+  box-sizing: border-box;
+}
+
+.review-cancel-textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.review-cancel-textarea::placeholder {
+  color: var(--gray-400);
+}
+
+/* action buttons */
+.review-modal-actions {
+  display: flex;
+  gap: var(--spacing-sm);
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--gray-100);
+}

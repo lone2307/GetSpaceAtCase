@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Environment and secrets (use .env.example as a template)
+.env
+.env.*
+!.env.example
+
+# Local SQLite and uploads (see server/db.js paths)
+server/data/*.db
+server/data/profile-pictures/*
+!server/data/profile-pictures/.gitkeep
+
+# Logs and OS noise
+*.log
+.DS_Store

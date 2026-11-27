@@ -1,0 +1,154 @@
+/*
+  Card.css
+  card component styles
+  used for facility cards and info sections
+*/
+
+/* base card styles */
+.card {
+  background-color: var(--white);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--gray-200);
+  overflow: hidden;
+  transition: all var(--transition-normal);
+}
+
+/* ===== CARD VARIANTS ===== */
+
+/* default - small shadow */
+.card-default {
+  box-shadow: var(--shadow-sm);
+}
+
+/* elevated - more prominent shadow */
+.card-elevated {
+  box-shadow: var(--shadow-md);
+  border: none;
+}
+
+/* outlined - just border, no shadow */
+.card-outlined {
+  box-shadow: none;
+  border: 2px solid var(--gray-200);
+}
+
+/* flat - gray background, no border */
+.card-flat {
+  box-shadow: none;
+  border: none;
+  background-color: var(--gray-50);
+}
+
+/* ===== PADDING OPTIONS ===== */
+
+.card-padding-none {
+  padding: 0;
+}
+
+.card-padding-small {
+  padding: var(--spacing-sm);
+}
+
+.card-padding-medium {
+  padding: var(--spacing-md);
+}
+
+.card-padding-large {
+  padding: var(--spacing-lg);
+}
+
+/* ===== INTERACTIVE STATES ===== */
+
+/* hover effect - lifts up a bit */
+.card-hoverable:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* clickable cursor */
+.card-clickable {
+  cursor: pointer;
+}
+
+/* keyboard focus state */
+.card-clickable:focus-visible {
+  outline: 2px solid var(--primary-blue);
+  outline-offset: 2px;
+}
+
+/* selected state - blue border */
+.card-selected {
+  border-color: var(--primary-blue);
+  box-shadow: 0 0 0 3px rgba(10, 48, 78, 0.1);
+}
+
+/* ===== CARD SUB-COMPONENTS ===== */
+/* these are optional sections inside a card */
+
+/* card header */
+.card-header {
+  padding: var(--spacing-md);
+  border-bottom: 1px solid var(--gray-100);
+}
+
+.card-padding-none .card-header {
+  padding: var(--spacing-md);
+}
+
+.card-padding-small .card-header {
+  padding: var(--spacing-sm);
+  border-bottom: 1px solid var(--gray-100);
+}
+
+.card-padding-large .card-header {
+  padding: var(--spacing-lg);
+}
+
+/* card body */
+.card-body {
+  padding: var(--spacing-md);
+}
+
+.card-padding-none .card-body {
+  padding: var(--spacing-md);
+}
+
+.card-padding-small .card-body {
+  padding: var(--spacing-sm);
+}
+
+.card-padding-large .card-body {
+  padding: var(--spacing-lg);
+}
+
+/* card footer */
+.card-footer {
+  padding: var(--spacing-md);
+  border-top: 1px solid var(--gray-100);
+  background-color: var(--gray-50);
+}
+
+.card-padding-none .card-footer {
+  padding: var(--spacing-md);
+}
+
+.card-padding-small .card-footer {
+  padding: var(--spacing-sm);
+}
+
+.card-padding-large .card-footer {
+  padding: var(--spacing-lg);
+}
+
+/* card image */
+.card-image {
+  width: 100%;
+  overflow: hidden;
+}
+
+.card-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}

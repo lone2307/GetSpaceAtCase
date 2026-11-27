@@ -1,0 +1,12 @@
+node_modules
+coverage
+
+# Secrets and local env (never commit)
+.env
+.env.*
+!.env.example
+
+# Local SQLite database and uploaded files (regenerate locally)
+data/*.db
+data/profile-pictures/*
+!data/profile-pictures/.gitkeep
