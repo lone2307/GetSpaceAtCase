@@ -319,7 +319,7 @@ function FacilityDetail() {
     }
 
     setScheduleLoading(true);
-    fetch(`/api/getSchedule?facilityId=${dbId}`, { credentials: 'include' })
+    fetch(apiUrl(`/api/getSchedule?facilityId=${dbId}`), { credentials: 'include' })
       .then(res => {
         if (!res.ok) throw new Error('Failed to fetch schedule');
         return res.json();
@@ -342,7 +342,7 @@ function FacilityDetail() {
     }
 
     setBusyStatusLoading(true);
-    fetch(`/api/busy-status/${dbId}`, {
+    fetch(apiUrl(`/api/busy-status/${dbId}`), {
       credentials: 'include',
       headers: authHeaders(),
     })
@@ -394,7 +394,7 @@ function FacilityDetail() {
         })
         .catch(() => {});
 
-      fetch(`/api/getSchedule?facilityId=${dbId}`, { credentials: "include" })
+      fetch(apiUrl(`/api/getSchedule?facilityId=${dbId}`), { credentials: "include" })
         .then((res) => (res.ok ? res.json() : null))
         .then((data) => setSchedule(data || null))
         .catch(() => {});
@@ -411,7 +411,7 @@ function FacilityDetail() {
     if (getBusyCooldownRemainingMs(dbId) > 0) return;
 
     setBusyStatusSubmitting(true);
-    fetch(`/api/busy-status/${dbId}`, {
+    fetch(apiUrl(`/api/busy-status/${dbId}`), {
       method: 'POST',
       credentials: 'include',
       headers: {
@@ -458,7 +458,7 @@ function FacilityDetail() {
     setAttendingLoading(prev => new Set(prev).add(eventId));
 
     try {
-      const res = await fetch(`/api/events/${eventId}/attend`, {
+      const res = await fetch(apiUrl(`/api/events/${eventId}/attend`), {
         method: isAttending ? 'DELETE' : 'POST',
         credentials: 'include',
         headers: { 'Authorization': `Bearer ${localStorage.getItem('authToken')}` },

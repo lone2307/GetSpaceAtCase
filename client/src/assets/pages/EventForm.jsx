@@ -92,7 +92,7 @@ export default function EventForm() {
       // Check availability for this date and facility to warn about conflicts
       const date = formData.startTime.slice(0, 10); // YYYY-MM-DD from datetime-local
       const availabilityRes = await fetch(
-        `/api/availability?facilityId=${formData.facilityId}&date=${date}`,
+        apiUrl(`/api/availability?facilityId=${formData.facilityId}&date=${date}`),
         {
           headers: token ? { Authorization: `Bearer ${token}` } : {}
         }

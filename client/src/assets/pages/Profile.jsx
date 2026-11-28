@@ -3,6 +3,7 @@ import { useAuth } from '../../contexts/AuthContext';
 import { useNavigate } from 'react-router-dom';
 import { Card, Button } from '../../components/ui';
 import facilities from '../data/facilities';
+import { apiUrl } from '../../api';
 import './Profile.css';
 
 function Profile() {
@@ -26,7 +27,7 @@ function Profile() {
   async function fetchProfileData() {
     try {
       setLoadingFavorites(true);
-      const response = await fetch('/api/profile', {
+      const response = await fetch(apiUrl('/api/profile'), {
         method: 'GET',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -87,7 +88,7 @@ function Profile() {
       const formData = new FormData();
       formData.append('picture', profilePictureFile);
 
-      const response = await fetch('/api/profile/picture', {
+      const response = await fetch(apiUrl('/api/profile/picture'), {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -124,7 +125,7 @@ function Profile() {
 
   async function handleAddFavorite(facilityId) {
     try {
-      const response = await fetch('/api/profile/favorites', {
+      const response = await fetch(apiUrl('/api/profile/favorites'), {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -148,7 +149,7 @@ function Profile() {
 
   async function handleRemoveFavorite(facilityId) {
     try {
-      const response = await fetch(`/api/profile/favorites/${facilityId}`, {
+      const response = await fetch(apiUrl(`/api/profile/favorites/${facilityId}`), {
         method: 'DELETE',
         headers: {
           'Authorization': `Bearer ${token}`,

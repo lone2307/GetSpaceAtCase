@@ -36,10 +36,15 @@ const { facultyRouter: conflictReportsFaculty, adminRouter: conflictReportsAdmin
 // Express init + socket.io setup
 const app = express();
 const server = http.createServer(app);
+const clientOrigin =
+  process.env.CLIENT_ORIGIN ||
+  (process.env.NODE_ENV === "production"
+    ? "https://getspaceatcase.vercel.app"
+    : "http://localhost:5173");
 
 const io = new Server(server, {
   cors: {
-    origin: "http://localhost:5173",
+    origin: clientOrigin,
     credentials: true,
   },
 });
@@ -49,7 +54,7 @@ app.set("io", io);
 
 app.use(express.json());
 app.use(cors({
-  origin: "http://localhost:5173",
+  origin: clientOrigin,
   credentials: true,
 }));
 

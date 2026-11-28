@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../contexts/AuthContext";
 import Modal from "../../components/ui/Modal";
 import { Button, Card } from "../../components/ui";
+import { apiUrl } from "../../api";
 
 export function BookTimeSlotModal({ facility, dbFacilityId, onClose }) {
   const { token } = useAuth();
@@ -22,7 +23,7 @@ export function BookTimeSlotModal({ facility, dbFacilityId, onClose }) {
     setError("");
     setSelectedIndices([]);
 
-    fetch(`/api/slots?facilityId=${dbFacilityId}&date=${date}&slotMinutes=60`, {
+    fetch(apiUrl(`/api/slots?facilityId=${dbFacilityId}&date=${date}&slotMinutes=60`), {
       headers: token ? { Authorization: `Bearer ${token}` } : {},
     })
       .then((res) => (res.ok ? res.json() : Promise.reject(res)))

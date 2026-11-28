@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useAuth } from "../../contexts/AuthContext";
 import Modal from "../../components/ui/Modal";
 import { Button } from "../../components/ui";
+import { apiUrl, readJsonResponse } from "../../api";
 import "./EventReviewModal.css";
 
 export function EventReviewModal({ event, onClose, onUpdate, onDelete }) {
@@ -11,53 +12,68 @@ export function EventReviewModal({ event, onClose, onUpdate, onDelete }) {
   const [cancelReason, setCancelReason] = useState("");
 
   const approveEvent = async () => {
-    setLoading(true);
-    const res = await fetch(`/api/event/${event.id}/approve`, {
-      method: "PATCH",
-      headers: { Authorization: `Bearer ${token}` }
-    });
-    const updated = await res.json();
-    setLoading(false);
-    onUpdate(updated);
+    try {
+      setLoading(true);
+      const res = await fetch(apiUrl(`/api/event/${event.id}/approve`), {
+        method: "PATCH",
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      const { ok, data } = await readJsonResponse(res);
+      if (!ok) throw new Error((data && (data.error || data.message)) || "Failed to approve event");
+      onUpdate(data);
+    } finally {
+      setLoading(false);
+    }
   };
 
   const cancelEvent = async () => {
     if (!cancelReason.trim()) return;
-    setLoading(true);
-    const res = await fetch(`/api/event/${event.id}/cancel`, {
-      method: "PATCH",
-      headers: {
-        Authorization: `Bearer ${token}`,
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({ cancelReason: cancelReason.trim() })
-    });
-    const updated = await res.json();
-    setLoading(false);
-    onUpdate(updated);
+    try {
+      setLoading(true);
+      const res = await fetch(apiUrl(`/api/event/${event.id}/cancel`), {
+        method: "PATCH",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ cancelReason: cancelReason.trim() })
+      });
+      const { ok, data } = await readJsonResponse(res);
+      if (!ok) throw new Error((data && (data.error || data.message)) || "Failed to cancel event");
+      onUpdate(data);
+    } finally {
+      setLoading(false);
+    }
   };
 
   const deleteEvent = async () => {
-    setLoading(true);
-    const res = await fetch(`/api/event/${event.id}`, {
-      method: "DELETE",
-      headers: { Authorization: `Bearer ${token}` }
-    });
-    setLoading(false);
-    if (res.ok && onDelete) {
-      onDelete(event.id);
+    try {
+      setLoading(true);
+      const res = await fetch(apiUrl(`/api/event/${event.id}`), {
+        method: "DELETE",
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      if (res.ok && onDelete) {
+        onDelete(event.id);
+      }
+    } finally {
+      setLoading(false);
     }
   };
 
   const markPending = async () => {
-    setLoading(true);
-    const res = await fetch(`/api/event/${event.id}/pending`, {
-      method: "PATCH",
-      headers: { Authorization: `Bearer ${token}` }
-    });
-    const updated = await res.json();
-    setLoading(false);
-    onUpdate(updated);
+    try {
+      setLoading(true);
+      const res = await fetch(apiUrl(`/api/event/${event.id}/pending`), {
+        method: "PATCH",
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      const { ok, data } = await readJsonResponse(res);
+      if (!ok) throw new Error((data && (data.error || data.message)) || "Failed to mark event pending");
+      onUpdate(data);
+    } finally {
+      setLoading(false);
+    }
   };
 
   function formatDate(dateStr) {

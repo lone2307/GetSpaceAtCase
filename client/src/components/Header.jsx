@@ -3,6 +3,7 @@ import { useState, useRef, useEffect } from "react";
 import { useAuth } from "../contexts/AuthContext";
 import { useNotifications } from "../contexts/NotificationContext";
 import { useSystemDialog } from "../contexts/SystemDialogContext";
+import { apiUrl } from "../api";
 import "./Header.css";
 
 // reverse lookup: db facility id -> frontend route slug
@@ -56,7 +57,7 @@ function Header() {
 
   async function fetchProfilePicture() {
     try {
-      const response = await fetch('/api/profile', {
+      const response = await fetch(apiUrl("/api/profile"), {
         headers: {
           'Authorization': `Bearer ${token}`,
         },
